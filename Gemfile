@@ -12,7 +12,7 @@ unless Gem.win_platform? && RUBY_PLATFORM.include?('aarch64')
   gem 'libxml-ruby'
 end
 
-gem 'leptris', '1.9.385.0'  # DOWNGRADE 2026-11-29: 1.9.44x leaks native memory per op on the xml leg and OOM-kills every non-mac-intel runner (leptris#2246); all faces the harness uses exist on 1.9.385
+gem 'leptris', '1.9.455.0'  # 1.9.455 releases the plan-walk arena chunks (leptris#2246): the 1.9.44x line leaked ~2.4MB/cycle and OOM-killed the xml CI legs; probe plateaus on .455
 gem 'yeptris', '0.6.79.0'   # JSON + CBOR load/dump; faces load standalone (#300); 0.6.7x carries the #739 write-path campaign
 gem 'teptris', '0.3.33.1'   # 0.3.3x line; schema validation exposed (compile_schema/schema_validate)
 gem 'cbor'                  # RFC 7049 CBOR codec
