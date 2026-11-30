@@ -71,3 +71,37 @@ RSpec.describe Serialbench::Cli::EnvironmentCli, '#new' do
     end
   end
 end
+
+RSpec.describe Serialbench::Runners::AsdfRunner, '#run_benchmark' do
+  it 'writes the shared results structure and reports success' do
+    attrs = {
+      name: 'asdf-spec',
+      kind: 'asdf',
+      ruby_build_tag: '3.4.0',
+      asdf: Serialbench::Models::AsdfEnvConfig.new(auto_install: false)
+    }
+    config = Serialbench::Models::EnvironmentConfig.new(**attrs)
+    path = File.join(Dir.mktmpdir, 'env-asdf.yml')
+    File.write(path, config.to_yaml)
+
+    runner = Serialbench::Runners::AsdfRunner.new(config, path)
+  rescue Serialbench::Runners::AsdfRunner::AsdfError => e
+    skip "asdf unavailable on this machine (#{e.message})"
+  else
+    benchmark_config = Serialbench::Models::BenchmarkConfig.new(
+      formats: %w[xml],
+      data_sizes: %w[small],
+      warmup: 1
+    )
+    result_dir = Dir.mktmpdir
+
+    ok = runner.run_benchmark(benchmark_config, 'config/benchmarks/full-xml.yml', result_dir)
+    expect(ok).to be(true)
+
+    results = YAML.safe_load(File.read(File.join(result_dir, 'results.yaml')))
+    expect(results['platform']['type']).to eq('asdf')
+    expect(results['config']['formats']).to eq(%w[xml])
+    expect(results['benchmark_result']).not_to be_nil
+    expect(results['benchmark_result']['parsing']).not_to be_empty
+  end
+end
