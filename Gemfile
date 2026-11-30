@@ -12,7 +12,7 @@ unless Gem.win_platform? && RUBY_PLATFORM.include?('aarch64')
   gem 'libxml-ruby'
 end
 
-gem 'leptris', '1.9.456.0'  # 1.9.456: XSD validation 5.9x (assessed-type hash + per-schema datatype cache, leptris#2258 closing #2256 — now 2.1x AHEAD of libxml2-xsd), attr-heavy parse -18% (#2259), mutation parity (#2260)
+gem 'leptris', '1.9.385.0'  # INTERIM (leptris#2265): 1.9.44x-456 kill the linux/windows xml legs (second issue beyond the fixed #2246 arena leak; 1.9.385 passes 44-46/46 twice). Zero faces lost — re-pin on the fix.
 gem 'yeptris', '0.6.99.0'   # 0.6.9x line: tape/plan parity + the #1770 cbor conversion fix (native wire routes)
 gem 'teptris', '0.3.33.1'   # 0.3.3x line; schema validation exposed (compile_schema/schema_validate)
 gem 'cbor'                  # RFC 7049 CBOR codec
