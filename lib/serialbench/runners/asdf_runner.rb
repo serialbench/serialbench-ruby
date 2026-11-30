@@ -135,7 +135,7 @@ module Serialbench
 
       # Run benchmark for specific Ruby version
       def run_benchmark(benchmark_config, _benchmark_config_path, result_dir)
-        puts "🚀 Running benchmark for #{@name}..."
+        puts "🚀 Running benchmark for #{@environment_config.name}..."
 
         FileUtils.mkdir_p(result_dir)
 
@@ -176,39 +176,10 @@ module Serialbench
         # Save benchmark results to results.yaml
         results_file = File.join(result_dir, 'results.yaml')
 
-        # Create platform string
         require_relative 'models/platform'
         platform = Serialbench::Models::Platform.current_local
-        platform_string = "asdf-#{platform.os}-#{platform.arch}-ruby-#{ruby_version}"
 
-        # Create comprehensive results structure with platform and metadata merged in
-        full_results = {
-          'platform' => {
-            'platform_string' => platform_string,
-            'type' => 'asdf',
-            'os' => platform.os,
-            'arch' => platform.arch
-          },
-          'metadata' => {
-            'environment_name' => @environment_name,
-            'benchmark_config' => @benchmark_config,
-            'created_at' => Time.now.iso8601,
-            'tags' => ['asdf', platform.os, platform.arch, "ruby-#{ruby_version}"]
-          },
-          'environment' => {
-            'name' => @environment_name,
-            'type' => 'asdf',
-            'ruby_build_tag' => ruby_version,
-            'created_at' => Time.now.iso8601
-          },
-          'config' => {
-            'benchmark_config' => @benchmark_config,
-            'formats' => config['formats'],
-            'iterations' => config['iterations'],
-            'data_sizes' => config['data_sizes']
-          },
-          'results' => results
-        }
+        full_results = build_results(benchmark_config, results, platform, ruby_version)
 
         File.write(results_file, full_results.to_yaml)
 
@@ -227,6 +198,34 @@ module Serialbench
         # Clean up environment variable and restore stdout
         ENV.delete('ASDF_RUBY_VERSION')
         $stdout = original_stdout if defined?(original_stdout)
+      end
+
+      def build_results(benchmark_config, results, platform, ruby_version)
+        {
+          'platform' => {
+            'platform_string' => "asdf-#{platform.os}-#{platform.arch}-ruby-#{ruby_version}",
+            'type' => 'asdf',
+            'os' => platform.os,
+            'arch' => platform.arch
+          },
+          'metadata' => {
+            'environment_name' => @environment_config.name,
+            'created_at' => Time.now.iso8601,
+            'tags' => ['asdf', platform.os, platform.arch, "ruby-#{ruby_version}"]
+          },
+          'environment' => {
+            'name' => @environment_config.name,
+            'type' => 'asdf',
+            'ruby_build_tag' => ruby_version,
+            'created_at' => Time.now.iso8601
+          },
+          'config' => {
+            'formats' => benchmark_config.formats,
+            'iterations' => benchmark_config.iterations&.to_hash,
+            'data_sizes' => benchmark_config.data_sizes
+          },
+          'benchmark_result' => results
+        }
       end
 
       # Process and merge results
