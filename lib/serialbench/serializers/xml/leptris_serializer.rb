@@ -10,10 +10,17 @@ module Serialbench
           'leptris'
         end
 
+        # recover: false is the engine's normal (non-tolerant) parse —
+        # the binding defaults to recover: true (nokogiri parity), which
+        # skips the native fast path for a ~1.5x slower error-tolerant
+        # parse. The C harness prices the non-recover parse
+        # (leptris_parse_string with NULL options); this keeps the ruby
+        # row the same work and cross-runtime comparable. The canonical
+        # fixtures are well-formed, so recovery never changes the tree.
         def parse(xml_string)
           require 'leptris'
           require 'leptris/xml'
-          Leptris::XML.parse(xml_string)
+          Leptris::XML.parse(xml_string, recover: false)
         end
 
         def generate(data)
