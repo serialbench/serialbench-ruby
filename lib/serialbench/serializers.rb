@@ -30,6 +30,7 @@ require_relative 'serializers/json/oj_serializer'
 require_relative 'serializers/json/yajl_serializer'
 require_relative 'serializers/json/rapidjson_serializer'
 require_relative 'serializers/json/yeptris_serializer'
+require_relative 'serializers/json/yeptris_tape_serializer'
 require_relative 'serializers/json/yeptris_schema_serializer'
 
 # YAML Serializers
@@ -72,7 +73,8 @@ module Serialbench
         Json::RapidjsonSerializer,
         Json::YajlSerializer,
         Json::YeptrisSchemaSerializer,
-        Json::YeptrisSerializer
+        Json::YeptrisSerializer,
+        Json::YeptrisTapeSerializer
       ],
       html: [
         Html::NokogiriSerializer,
