@@ -444,7 +444,7 @@ RSpec.describe 'Serialbench Serializers' do
 
       it 'includes all expected JSON serializers' do
         json_serializers = Serialbench::Serializers.for_format(:json)
-        expected_json = %w[json oj rapidjson yajl yeptris-json yeptris-schema]
+        expected_json = %w[json oj rapidjson yajl yeptris-json yeptris-schema yeptris-tape]
         actual_json = json_serializers.map { |s| s.name }
         expect(actual_json).to match_array(expected_json)
       end
@@ -801,6 +801,14 @@ b: 2
 
       expect(serializer.validate(File.read('test_data/medium.json'), nil)).to be true
       expect(serializer.validate(File.read('test_data/large.json'), nil)).to be true
+    end
+
+    it 'yeptris-tape parses the canonical json into records' do
+      serializer = Serialbench::Serializers::Json::YeptrisTapeSerializer.instance
+      skip 'yeptris unavailable' unless serializer.available?
+
+      expect(serializer.parse('[1,2,3]')).to eq(3)
+      expect(serializer.parse(File.read('test_data/medium.json'))).to be > 1000
     end
 
     it 'moxml parses, emits, and queries through its default backend' do
