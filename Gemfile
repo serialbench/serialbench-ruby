@@ -13,7 +13,7 @@ unless Gem.win_platform? && RUBY_PLATFORM.include?('aarch64')
 end
 
 gem 'leptris', '1.9.458.0'  # 1.9.458 fixes leptris#2265 — 1.9.428's dispose-parking graveyard (uncapped TLS, ~190MB per xslt30 apply) is now a bounded ring; XSD/attr gains of 456 retained, all 1.9.45x faces current
-gem 'yeptris', '0.6.101.0'   # 0.6.101 line (lockstep with C v0.6.101; cbor wire routes + tape/plan parity)
+gem 'yeptris', '0.6.104.0'   # 0.6.101 line (lockstep with C v0.6.101; cbor wire routes + tape/plan parity)
 gem 'teptris', '0.3.33.1'   # 0.3.3x line; schema validation exposed (compile_schema/schema_validate)
 gem 'cbor'                  # RFC 7049 CBOR codec
 gem 'benchmark'  # Removed from stdlib in Ruby 4.0
