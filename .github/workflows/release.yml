@@ -52,8 +52,12 @@ jobs:
           VERSION=${{ steps.version.outputs.version }}
           sed -i.bak "s/VERSION = .*/VERSION = '${VERSION}'/" lib/serialbench/version.rb
           rm -f lib/serialbench/version.rb.bak
-          git config user.name "release-bot"
-          git config user.email "release-bot@users.noreply.github.com"
+          # The platform's own actor, never an invented one: a made-up
+          # identity is a false attribution in git blame and fails
+          # CLA/DCO gates. github-actions[bot] is the real account
+          # GITHUB_TOKEN acts as.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add lib/serialbench/version.rb
           git commit -m "Bump serialbench to ${VERSION}" || exit 0
           git push origin HEAD:main
