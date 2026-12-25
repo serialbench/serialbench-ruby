@@ -55,8 +55,10 @@ jobs:
             ruby-version: "3.2"
           - platform: windows-11-arm
             ruby-version: "3.3"
-          # No Windows Ruby 4.1 yet: RubyInstaller tops out at 4.0.10,
-          # so ruby/setup-ruby has no windows-4.1 build
+          # No Windows Ruby 4.1 yet: RubyInstaller tops out at 4.0.10 and
+          # ruby-builder's ruby-4.1.0 release (2026-12-25) ships darwin +
+          # ubuntu archives only, so ruby/setup-ruby has no windows-4.1
+          # build (tracked with the Windows 4.1 legs of the tris gems)
           - platform: windows-2022
             ruby-version: "4.1"
           - platform: windows-2025
