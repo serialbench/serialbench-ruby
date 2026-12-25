@@ -13,13 +13,13 @@ unless Gem.win_platform? && RUBY_PLATFORM.include?('aarch64')
 end
 
 gem 'leptris', '1.10.12.0'  # 1.10.12: Ruby 4.1 native bundle (leptris-ruby#755) + 1.10 line faces
-gem 'yeptris', '0.6.119.2'  # 0.6.119 line (lockstep with C v0.6.119)
-gem 'teptris', '0.3.39.3'  # 0.3.39 line (engine 0.3.39; schema validation + Ractor safety)
+gem 'yeptris', '0.6.119.4'  # 0.6.119 line (lockstep with C v0.6.119); .4 ships native_4_1 (yeptris-ruby#502)
+gem 'teptris', '0.3.39.4'  # 0.3.39 line (engine 0.3.39); .4 ships native_4_1 (teptris-ruby#219)
 gem 'cbor'                  # RFC 7049 CBOR codec
 gem 'benchmark'  # Removed from stdlib in Ruby 4.0
 gem 'base64'  # Required for Ruby 3.4+
 gem 'lutaml', '~> 0.12.0'
-gem 'moxml', '0.6.72'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins)
+gem 'moxml', '0.6.74'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins)
 gem 'octokit'
 gem 'rake'
 gem 'rspec'
