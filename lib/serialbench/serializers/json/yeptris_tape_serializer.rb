@@ -41,7 +41,14 @@ module Serialbench
             require 'yeptris'
             require 'yeptris/json'
             require 'yeptris/json/tape'
-            Yeptris::JSON::Tape.parse('[1,2]').count == 2
+            # the tape counts its structural slots too (doc / seq_open /
+            # close), so the probe asserts the kinds/count agreement the
+            # parse below relies on, not a value count
+            tape = Yeptris::JSON::Tape.parse('[1,2]')
+            kinds = tape.kinds
+            count = tape.count
+            tape.free
+            count == kinds.size && kinds.include?(:int)
           rescue StandardError, LoadError => e
             warn "#{name} unavailable: #{e.class}: #{e.message}"
             false
