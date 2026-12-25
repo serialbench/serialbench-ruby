@@ -11,12 +11,12 @@ module Serialbench
         end
 
         def parse(xml_string)
-          require 'libxml'
+          require 'libxml-ruby'
           LibXML::XML::Parser.string(xml_string).parse
         end
 
         def generate(data)
-          require 'libxml'
+          require 'libxml-ruby'
           # If data is already a LibXML document, convert to string
           if data.respond_to?(:to_s) && data.class.name.include?('LibXML')
             data.to_s(indent: true)
@@ -29,7 +29,17 @@ module Serialbench
         end
 
         def parse_streaming(xml_string, &block)
-          require 'libxml'
+          require 'libxml-ruby'
+
+          # The parser invokes every callback unconditionally (the _ns
+          # pair, document, comment, error, ...) and only falls back to
+          # the legacy element callbacks when the handler defines them,
+          # so the handler needs the gem's no-op defaults. The module
+          # exists only once the library is loaded, which is after this
+          # file's class body ran.
+          unless StreamingHandler.include?(LibXML::XML::SaxParser::Callbacks)
+            StreamingHandler.include(LibXML::XML::SaxParser::Callbacks)
+          end
 
           handler = StreamingHandler.new(&block)
           parser = LibXML::XML::SaxParser.string(xml_string)
@@ -49,18 +59,18 @@ module Serialbench
         def version
           return 'unknown' unless available?
 
-          require 'libxml'
+          require 'libxml-ruby'
           LibXML::XML::VERSION
         end
 
         def library_require_name
-          'libxml'
+          'libxml-ruby'
         end
 
         private
 
         def build_xml_from_data(data, name = 'root')
-          require 'libxml'
+          require 'libxml-ruby'
 
           element = LibXML::XML::Node.new(name.to_s)
           case data
@@ -82,8 +92,6 @@ module Serialbench
 
         # SAX handler for streaming
         class StreamingHandler
-          include LibXML::XML::SaxParser::Callbacks if defined?(LibXML::XML::SaxParser::Callbacks)
-
           attr_reader :elements_processed
 
           def initialize(&block)
