@@ -149,6 +149,11 @@ RSpec.describe 'Serialbench Serializers' do
         it 'supports streaming' do
           expect(serializer.supports?(:sax)).to be true
         end
+
+        it 'can stream parse' do
+          elements = serializer.parse_streaming(small_xml) { |_element| }
+          expect(elements).to be_positive
+        end
       end
     end
 
