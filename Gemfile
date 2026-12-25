@@ -12,14 +12,14 @@ unless Gem.win_platform? && RUBY_PLATFORM.include?('aarch64')
   gem 'libxml-ruby'
 end
 
-gem 'leptris', '1.9.458.0'  # 1.9.458 fixes leptris#2265 — 1.9.428's dispose-parking graveyard (uncapped TLS, ~190MB per xslt30 apply) is now a bounded ring; XSD/attr gains of 456 retained, all 1.9.45x faces current
-gem 'yeptris', '0.6.104.0'   # 0.6.101 line (lockstep with C v0.6.101; cbor wire routes + tape/plan parity)
-gem 'teptris', '0.3.33.1'   # 0.3.3x line; schema validation exposed (compile_schema/schema_validate)
+gem 'leptris', '1.10.12.0'  # 1.10.12: Ruby 4.1 native bundle (leptris-ruby#755) + 1.10 line faces
+gem 'yeptris', '0.6.119.2'  # 0.6.119 line (lockstep with C v0.6.119)
+gem 'teptris', '0.3.39.3'  # 0.3.39 line (engine 0.3.39; schema validation + Ractor safety)
 gem 'cbor'                  # RFC 7049 CBOR codec
 gem 'benchmark'  # Removed from stdlib in Ruby 4.0
 gem 'base64'  # Required for Ruby 3.4+
 gem 'lutaml', '~> 0.12.0'
-gem 'moxml', '0.6.29'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins)
+gem 'moxml', '0.6.72'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins)
 gem 'octokit'
 gem 'rake'
 gem 'rspec'

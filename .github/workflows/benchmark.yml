@@ -34,7 +34,7 @@ jobs:
       - name: Set matrix configurations
         id: set-matrix
         run: |
-          echo 'ruby-versions=["3.2", "3.3", "3.4", "4.0"]' >> $GITHUB_OUTPUT
+          echo 'ruby-versions=["3.2", "3.3", "3.4", "4.0", "4.1"]' >> $GITHUB_OUTPUT
           echo 'platforms=["ubuntu-24.04", "ubuntu-24.04-arm", "ubuntu-26.04", "macos-15", "macos-15-intel", "macos-26", "macos-26-intel", "windows-2022", "windows-2025", "windows-11-arm"]' >> $GITHUB_OUTPUT
           echo "run-date=$(date -u +%Y-%m-%d)" >> $GITHUB_OUTPUT
 
@@ -55,6 +55,27 @@ jobs:
             ruby-version: "3.2"
           - platform: windows-11-arm
             ruby-version: "3.3"
+          # No Windows Ruby 4.1 yet: RubyInstaller tops out at 4.0.10,
+          # so ruby/setup-ruby has no windows-4.1 build
+          - platform: windows-2022
+            ruby-version: "4.1"
+          - platform: windows-2025
+            ruby-version: "4.1"
+          - platform: windows-11-arm
+            ruby-version: "4.1"
+          # macOS 4.1 waits on lutaml#1944: the darwin 4.1 native
+          # imports impl_rstring_len & co. undefined ("missing symbol
+          # called") and aborts the harness at result serialization —
+          # the linux 4.1 natives are clean. Re-add these when the
+          # fixed lutaml release ships.
+          - platform: macos-15
+            ruby-version: "4.1"
+          - platform: macos-15-intel
+            ruby-version: "4.1"
+          - platform: macos-26
+            ruby-version: "4.1"
+          - platform: macos-26-intel
+            ruby-version: "4.1"
 
     steps:
       - name: Checkout repository
