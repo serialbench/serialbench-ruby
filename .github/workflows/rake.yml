@@ -12,12 +12,24 @@ permissions:
 jobs:
   rspec:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ruby-version: '3.4'
+          # Ruby 4.1 (day-one leg): non-blocking until ruby-builder
+          # publishes 4.1.0 — setup-ruby's '4.1' still resolves to
+          # 4.1.0-preview2 — and yeptris/teptris ship native_4_1
+          # (yeptris-ruby#502, teptris-ruby#219)
+          - ruby-version: '4.1'
+            experimental: true
+    continue-on-error: ${{ matrix.experimental == true }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.4'
+          ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: true
 
       # the serializer specs exercise the real faces against the
