@@ -812,7 +812,8 @@ b: 2
       serializer = Serialbench::Serializers::Json::YeptrisTapeSerializer.instance
       skip 'yeptris unavailable' unless serializer.available?
 
-      expect(serializer.parse('[1,2,3]')).to eq(3)
+      # doc + seq_open + three ints + close: the tape counts structural slots
+      expect(serializer.parse('[1,2,3]')).to eq(6)
       expect(serializer.parse(File.read('test_data/medium.json'))).to be > 1000
     end
 

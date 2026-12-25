@@ -15,15 +15,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - ruby-version: '3.4'
-          # Ruby 4.1 (day-one leg): non-blocking until ruby-builder
-          # publishes 4.1.0 — setup-ruby's '4.1' still resolves to
-          # 4.1.0-preview2 — and yeptris/teptris ship native_4_1
-          # (yeptris-ruby#502, teptris-ruby#219)
-          - ruby-version: '4.1'
-            experimental: true
-    continue-on-error: ${{ matrix.experimental == true }}
+        # Ruby 4.1 is a required leg: yeptris 0.6.119.4 and teptris
+        # 0.3.39.4 ship native_4_1 (setup-ruby's '4.1' resolves to
+        # 4.1.0-preview2 until ruby-builder publishes 4.1.0)
+        ruby-version: ['3.4', '4.1']
     steps:
       - uses: actions/checkout@v4
 
