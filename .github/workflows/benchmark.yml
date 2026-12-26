@@ -65,19 +65,6 @@ jobs:
             ruby-version: "4.1"
           - platform: windows-11-arm
             ruby-version: "4.1"
-          # macOS 4.1 waits on lutaml#1944: the darwin 4.1 native
-          # imports impl_rstring_len & co. undefined ("missing symbol
-          # called") and aborts the harness at result serialization —
-          # the linux 4.1 natives are clean. Re-add these when the
-          # fixed lutaml release ships.
-          - platform: macos-15
-            ruby-version: "4.1"
-          - platform: macos-15-intel
-            ruby-version: "4.1"
-          - platform: macos-26
-            ruby-version: "4.1"
-          - platform: macos-26-intel
-            ruby-version: "4.1"
 
     steps:
       - name: Checkout repository

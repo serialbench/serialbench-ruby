@@ -18,8 +18,8 @@ gem 'teptris', '0.3.39.4'  # 0.3.39 line (engine 0.3.39); .4 ships native_4_1 (t
 gem 'cbor'                  # RFC 7049 CBOR codec
 gem 'benchmark'  # Removed from stdlib in Ruby 4.0
 gem 'base64'  # Required for Ruby 3.4+
-gem 'lutaml', '~> 0.12.0'
-gem 'moxml', '0.6.74'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins)
+gem 'lutaml', '~> 0.12.0', '>= 0.12.49'  # 0.12.49: the darwin Ruby 4.1 native fix (lutaml#1944) — earlier 4.1 bundles import impl_* undefined
+gem 'moxml', '0.6.75'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins)
 gem 'octokit'
 gem 'rake'
 gem 'rspec'
