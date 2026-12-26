@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   rspec:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -19,7 +19,22 @@ jobs:
         # 0.3.39.4 ship native_4_1, and setup-ruby's '4.1' resolves to
         # 4.1.0 final (ruby-builder ruby-4.1.0, setup-ruby v1.350.0,
         # 2026-12-25)
-        ruby-version: ['3.4', '4.1']
+        include:
+          - ruby-version: '3.4'
+          - ruby-version: '4.1'
+          # Windows Ruby 4.1 exists only as the MSVC build (`mswin-4.1`,
+          # setup-ruby v1.351.0) — plain `4.1` waits for RubyInstaller's
+          # ucrt build (leptris-ruby#762). The harness's native gem stack
+          # (nokogiri, libxml-ruby, ox, oj, cbor, tomlib, ...) on mswin is
+          # the open question: experimental until it is proven green.
+          - os: windows-latest
+            ruby-version: 'mswin-4.1'
+            experimental: true
+    continue-on-error: ${{ matrix.experimental == true }}
+    env:
+      # mswin has no prebuilt platform gems — build the extensions from
+      # source with the MSVC toolchain
+      BUNDLE_FORCE_RUBY_PLATFORM: ${{ matrix.ruby-version == 'mswin-4.1' && 'true' || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -31,6 +46,7 @@ jobs:
       # the serializer specs exercise the real faces against the
       # canonical fixtures (same layout the benchmark legs use)
       - name: Load canonical fixtures
+        shell: bash
         run: |
           git clone --depth 1 https://github.com/serialbench/fixtures.git test_data
           (cd test_data && sha256sum -c SHA256SUMS) || (cd test_data && shasum -a 256 -c SHA256SUMS)
