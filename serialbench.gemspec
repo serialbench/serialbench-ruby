@@ -35,7 +35,7 @@ Gem::Specification.new do |spec|
 
   # Runtime dependencies
   spec.add_dependency 'benchmark-ips'
-  spec.add_dependency 'lutaml', '~> 0.12.0'
+  spec.add_dependency 'lutaml', '~> 0.12.48'
   spec.add_dependency 'memory_profiler'
   spec.add_dependency 'octokit', '~> 8.0'
   spec.add_dependency 'thor'
