@@ -20,6 +20,8 @@ operations:
 - parsing
 - generation
 - streaming
+- validation
+- plan
 - memory
 
 warmup: 2
