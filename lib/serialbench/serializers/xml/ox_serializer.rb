@@ -11,18 +11,18 @@ module Serialbench
         end
 
         def parse(xml_string)
-          require 'ox'
+          require_library('ox')
           Ox.parse(xml_string)
         end
 
         def generate(data)
-          require 'ox'
+          require_library('ox')
           Ox.dump(data, indent: 2)
         end
 
         def parse_streaming(xml_string, &block)
-          require 'ox'
-          require 'stringio'
+          require_library('ox')
+          require_library('stringio')
 
           handler = StreamingHandler.new(&block)
           Ox.sax_parse(handler, StringIO.new(xml_string))
@@ -36,7 +36,7 @@ module Serialbench
         def version
           return 'unknown' unless available?
 
-          require 'ox'
+          require_library('ox')
           Ox::VERSION
         end
 

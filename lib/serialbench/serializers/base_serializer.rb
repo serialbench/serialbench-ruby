@@ -46,9 +46,20 @@ module Serialbench
         capabilities.include?(capability)
       end
 
+      # Load a library for an operation, once per adapter. `require` on an
+      # already-loaded feature still scans $LOADED_FEATURES — tens of
+      # microseconds per call depending on the process — and the adapters
+      # paid it per OPERATION: a fixed cost that dwarfed the small-document
+      # work they measure (the leptris xml rows read 5-100x slower than the
+      # direct API, scaled by the runner's loaded-feature count). available?
+      # loads first; the memo keeps every later operation at a hash probe.
+      # A failed load is not memoized, so a later call retries as before.
       def require_library(library_name)
+        loaded = (@loaded_libraries ||= {})
+        return true if loaded[library_name]
+
         require library_name
-        true
+        loaded[library_name] = true
       rescue LoadError
         false
       end
