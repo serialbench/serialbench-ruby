@@ -68,8 +68,10 @@ RSpec.describe 'adapter operation fixed cost' do
 
     generate = allocations_per_call(-> { adapter.generate(parsed) })
 
-    # One require per operation cost 2 objects: 4 pre-fix.
-    expect(generate).to be < 3
+    # One require per operation cost 2 objects: 4 pre-fix; the post-fix
+    # path reads 2 on <= 4.0 and 3 on 4.1 (ox's write allocates one more
+    # there), so the bound stays < 4 — pre-fix (4.0) still fails it.
+    expect(generate).to be < 4
   end
 
   it 'require_library memoizes a successful load and does not memoize a failure' do
