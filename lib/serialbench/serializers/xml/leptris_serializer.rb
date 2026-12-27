@@ -18,14 +18,14 @@ module Serialbench
         # row the same work and cross-runtime comparable. The canonical
         # fixtures are well-formed, so recovery never changes the tree.
         def parse(xml_string)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
           Leptris::XML.parse(xml_string, recover: false)
         end
 
         def generate(data)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
           if data.is_a?(Leptris::XML::Document) || data.is_a?(Leptris::XML::Node)
             data.to_xml(indent: 2)
           else
@@ -34,8 +34,8 @@ module Serialbench
         end
 
         def parse_streaming(xml_string, &block)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
 
           handler = StreamingHandler.new(&block)
           parser = Leptris::XML::SAX::Parser.new(handler)
@@ -48,14 +48,14 @@ module Serialbench
         end
 
         def c14n(document)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
           document.canonicalize
         end
 
         def diff(before, after)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
           Leptris::XML.diff(before, after, ignore_ws: true)
         end
 
@@ -63,8 +63,8 @@ module Serialbench
         # descriptor follows the document root (config/users/dataset)
         # and is compiled once per stem, mirroring the C harness.
         def plan_walk(xml_string)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
 
           document = parse(xml_string)
           descriptor = descriptors[document.root.name] ||= build_descriptor(document.root.name)
@@ -72,8 +72,8 @@ module Serialbench
         end
 
         def build_descriptor(stem)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
 
           case stem
           when 'config'
@@ -165,27 +165,27 @@ module Serialbench
         end
 
         def xquery_eval(document, expression)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
           result = Leptris::XML::XQuery.parse(expression).eval(document)
           result.respond_to?(:length) ? result.length : 1
         end
 
         def xslt_transform(document, stylesheet)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
           Leptris::XML::XSLT.parse(stylesheet).apply_to(document).serialize
         end
 
         def validate(xml_string, schema)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
           Leptris::XML::RelaxNG.parse(schema).valid?(parse(xml_string))
         end
 
         def xpath_query(document, expression)
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
           result = document.xpath(expression)
           result.size
         end
@@ -198,8 +198,8 @@ module Serialbench
         def version
           return 'unknown' unless available?
 
-          require 'leptris'
-          require 'leptris/xml'
+          require_library('leptris')
+          require_library('leptris/xml')
           Leptris::VERSION
         end
 
@@ -214,8 +214,8 @@ module Serialbench
           return @available if defined?(@available)
 
           @available = begin
-            require 'leptris'
-          require 'leptris/xml'
+            require_library('leptris')
+          require_library('leptris/xml')
             Leptris::XML.parse('<probe/>')
             true
           rescue StandardError, LoadError => e
