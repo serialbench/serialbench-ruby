@@ -50,6 +50,7 @@ require_relative 'serializers/toml/toml_rb_serializer'
 require_relative 'serializers/toml/tomlib_serializer'
 require_relative 'serializers/toml/tomlrb_serializer'
 require_relative 'serializers/toml/teptris_serializer'
+require_relative 'serializers/toml/teptris_schema_serializer'
 
 module Serialbench
   module Serializers
@@ -91,7 +92,8 @@ module Serialbench
         Toml::TomlRbSerializer,
         Toml::TomlibSerializer,
         Toml::TomlrbSerializer,
-        Toml::TeptrisSerializer
+        Toml::TeptrisSerializer,
+        Toml::TeptrisSchemaSerializer
       ],
       cbor: [
         Cbor::CborSerializer,

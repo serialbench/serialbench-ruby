@@ -463,7 +463,7 @@ RSpec.describe 'Serialbench Serializers' do
 
       it 'includes all expected TOML serializers' do
         toml_serializers = Serialbench::Serializers.for_format(:toml)
-        expected_toml = %w[toml-rb tomlib tomlrb teptris]
+        expected_toml = %w[toml-rb tomlib tomlrb teptris teptris-schema]
         actual_toml = toml_serializers.map { |s| s.name }
         expect(actual_toml).to match_array(expected_toml)
       end
@@ -798,6 +798,14 @@ b: 2
 
       dataset = serializer.plan_walk(File.read('test_data/large.toml'))
       expect(dataset['dataset']['records'].length).to eq(1000)
+    end
+
+    it 'teptris-schema validates the canonical toml shapes' do
+      serializer = Serialbench::Serializers::Toml::TeptrisSchemaSerializer.instance
+      skip 'teptris unavailable' unless serializer.available?
+
+      expect(serializer.validate(File.read('test_data/medium.toml'), nil)).to be true
+      expect(serializer.validate(File.read('test_data/large.toml'), nil)).to be true
     end
 
     it 'yeptris-schema validates the canonical json shapes' do
