@@ -12,7 +12,7 @@ unless Gem.win_platform? && RUBY_PLATFORM.include?('aarch64')
   gem 'libxml-ruby'
 end
 
-gem 'leptris', '1.10.19.0'  # 1.10.19: XSLT + scorecard wave, cross-document attach (#784); 1.10.18: small-document fixed cost, batch-drop RSS (#782); 1.10.16: lazy xpath (#777), XSLT document face (#774); native_4_1 (#755)
+gem 'leptris', '1.10.21.0'  # 1.10.21: engine 1.10.21 (C14N long-name buffers, empty-default xmlns, SAX input normalization, internal DTD subsets); gem also carries xpath small wrapper mint (#794), small-doc SAX kind-map memo (#796), gem-namespaced bundle (#797), FFI-only capabilities + SAX parent fixes (#800); 1.10.19: XSLT + scorecard wave, cross-document attach (#784)
 gem 'yeptris', '0.6.120.0'  # 0.6.120 line (lockstep with C v0.6.120); native CBOR dump walk + stack-built load sink (yeptris-ruby#514)
 gem 'teptris', '0.3.40.0'   # 0.3.40 (engine 0.3.40): strict TOML 1.0 mode, source maps, diagnostics (#249/#250); 0.3.40.0 gem-namespaces the per-minor bundle (teptris-ruby#233)
 gem 'cbor'                  # RFC 7049 CBOR codec
