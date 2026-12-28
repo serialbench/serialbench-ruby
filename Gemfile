@@ -18,8 +18,8 @@ gem 'teptris', '0.3.39.5'   # 0.3.39 line (engine 0.3.39); .5 re-cuts native_4_1
 gem 'cbor'                  # RFC 7049 CBOR codec
 gem 'benchmark'  # Removed from stdlib in Ruby 4.0
 gem 'base64'  # Required for Ruby 3.4+
-gem 'lutaml', '~> 0.12.0', '>= 0.12.53'  # 0.12.53: mapped-element namespace declarations (#1980), unknown elements in ordered/mixed children (#1958); 0.12.51: GA 4.1 bundles on rake-compiler-dock 1.13.0 (darwin native fix #1944/#1955)
-gem 'moxml', '0.6.82'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins); native namespace-bound xpath, parse cache, entity-marker keying (0.6.80–0.6.82)
+gem 'lutaml', '~> 0.12.0', '>= 0.12.55'  # 0.12.55: ordered-child residue on the leptris plan lane, render_default on the KV plan wire (#1994); 0.12.53: mapped-element namespaces (#1980); 0.12.51: GA 4.1 bundles on rake-compiler-dock 1.13.0 (darwin native fix #1944/#1955)
+gem 'moxml', '0.6.84'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins); entity-marker re-keying, FFI-only lane parity (0.6.83–0.6.84)
 gem 'octokit'
 gem 'rake'
 gem 'rspec'
