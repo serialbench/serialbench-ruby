@@ -18,8 +18,8 @@ gem 'teptris', '0.3.40.0'   # 0.3.40 (engine 0.3.40): strict TOML 1.0 mode, sour
 gem 'cbor'                  # RFC 7049 CBOR codec
 gem 'benchmark'  # Removed from stdlib in Ruby 4.0
 gem 'base64'  # Required for Ruby 3.4+
-gem 'lutaml', '~> 0.12.0', '>= 0.12.56'  # 0.12.56: differential corpus across the KV lanes, refuse subclass instances (#1991); 0.12.55: ordered-child residue on the leptris plan lane, render_default on the KV plan wire (#1994); 0.12.53: mapped-element namespaces (#1980); 0.12.51: GA 4.1 bundles on rake-compiler-dock 1.13.0 (darwin native fix #1944/#1955)
-gem 'moxml', '0.6.85'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins); XPath results document-ordered + entity marker kept across fragment parses (#847), FFI-only lane gaps closed (#851)
+gem 'lutaml', '~> 0.12.0', '>= 0.12.58'  # 0.12.58: standalone lutaml-model engine no longer shadowed (#2299), two-row TableBlock KV recursion fix (#468), lutaml-rs ext bump reverted (#2022); 0.12.56: differential corpus across the KV lanes, refuse subclass instances (#1991); 0.12.55: ordered-child residue on the leptris plan lane, render_default on the KV plan wire (#1994)
+gem 'moxml', '0.6.86'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins); trailing-content detection from the tail on non-strict parses (#852), adapter XPath results no longer assumed document-ordered (#856)
 gem 'octokit'
 gem 'rake'
 gem 'rspec'
