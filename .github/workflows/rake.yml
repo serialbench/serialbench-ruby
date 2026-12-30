@@ -15,8 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Ruby 4.1 is a required leg: leptris 1.10.22.0, yeptris 0.6.120.0
-        # and teptris 0.3.40.0 ship native_4_1, and setup-ruby's '4.1'
+        # Ruby 4.1 is a required leg: leptris 1.10.27.0, yeptris 0.6.121.0
+        # and teptris 0.3.41.0 ship native_4_1, and setup-ruby's '4.1'
         # resolves to 4.1.0 final (ruby-builder ruby-4.1.0, setup-ruby
         # v1.350.0, 2026-12-25)
         ruby-version: ['3.4', '4.1']
