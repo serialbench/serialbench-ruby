@@ -12,14 +12,14 @@ unless Gem.win_platform? && RUBY_PLATFORM.include?('aarch64')
   gem 'libxml-ruby'
 end
 
-gem 'leptris', '1.10.31.0'  # 1.10.31: engine 1.10.31 (xml:space="preserve" under LEPTRIS_PARSE_DROP_WS_TEXT #2591); 1.10.30: emcc -Wincompatible-pointer-types fix for the wasm zero-warning gate #2590; 1.10.29: iconv-free test build + release PGO proof #2580; 1.10.28: GCC test build <cmath> fix #2563
-gem 'yeptris', '0.6.124.0'  # 0.6.124 line (lockstep with C v0.6.124): AVX-512BW/VL text kernel slot (#1981/#1993); 0.6.123: TOML/JSONPath/CLI/CST/mutable DOM/grammar differential/trust gates (#1991), line-facts stop2 fix #1986; 0.6.122: MSan nightly + binding GC-law gate, energy-per-parse bench (#1955/#1957)
-gem 'teptris', '0.3.41.0'   # 0.3.41 (engine 0.3.41): format-preserving CST edit face (Doc#set_value/table_set/table_remove/array_append, TOML.dump_preserving); 0.3.40.1: unix fat gems carry Ruby 3.0-4.1 (teptris-ruby#230); 0.3.40 strict TOML 1.0 mode, source maps, diagnostics (#249/#250)
+gem 'leptris', '1.10.32.0'  # 1.10.32: engine 1.10.32 (serializer fast-walker NUL-terminator written past the buffer #2601); 1.10.31: xml:space="preserve" under LEPTRIS_PARSE_DROP_WS_TEXT #2591
+gem 'yeptris', '0.6.127.0'  # 0.6.127 line (lockstep with C v0.6.127): JSON tape-write 1.37x/1.31x medium/large + 1.40x small and CBOR parse 1.21-1.35x (#2014), JSON parse SIMD; ruby: native bundles for Ruby 3.2 (9 envs), Init_native preemption fix (#550), CBOR dump 1.33-1.35x, GC-window/compaction fix (#549/#544), TOML/JMESPath faces (#547); 0.6.125/126: JSON5 parse face, CBOR diagnostic notation, msgpack timestamp helpers, non-finite emit fix
+gem 'teptris', '0.3.42.1'   # 0.3.42.1 (engine 0.3.42): Document#get + engine path lookup, CST renameKey/remove-table, strict validate (#259-#261); 0.3.42.1 ruby: key-cache sizing / inline parse under GVL below 4 KB (#252); in-memory iteration counts dominate small docs
 gem 'cbor'                  # RFC 7049 CBOR codec
 gem 'benchmark'  # Removed from stdlib in Ruby 4.0
 gem 'base64'  # Required for Ruby 3.4+
-gem 'lutaml', '~> 0.12.0', '>= 0.12.71'  # 0.12.71: profile.json read as UTF-8 regardless of locale (#2066); 0.12.70: native KV emission allocation parity (#2063); 0.12.69: KV emission frame pooling (#2060); 0.12.65: Ractor-shareable transform inner pairs (#2051)
-gem 'moxml', '0.6.91'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins); 0.6.91: YAML/JSON/TOML format faces over yeptris/teptris (#944), lazy entity marker keys; 0.6.90: Windows MSYS2 UCRT64 extension build + leptris 1.10.27 strict duplicate-attribute tracking (#907), XPath NodeSet perf; 0.6.89: bounded-memory streaming C14N/digest over the SAX lane (#894), XPath 2.0/3.1 lane
+gem 'lutaml', '~> 0.12.0', '>= 0.12.74'  # 0.12.74: runtime matrix docs + SOTA fixes (#2083: diagnostics File.read, native KV benchmark); 0.12.72: profile.json UTF-8 read regardless of locale (#2066); 0.12.70: native KV emission allocation parity (#2063); 0.12.69: KV emission frame pooling (#2060)
+gem 'moxml', '0.6.96'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins); 0.6.96: lazy autoloads + fast-admit common strict XML documents (#959); 0.6.95: teptris optional (JRuby installs) (#957); 0.6.94: embedded diagnostics profile (#955), NISO STS mixed-content rule; 0.6.93: HTML mint wrapper classes (#950); 0.6.92: leptris 1.10.31 C hot children contract (#947)
 gem 'octokit'
 gem 'rake'
 gem 'rspec'
