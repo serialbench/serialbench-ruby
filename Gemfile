@@ -18,7 +18,7 @@ gem 'teptris', '0.3.43.0'   # 0.3.43 (engine 0.3.43): teptris_parse_diagnostics 
 gem 'cbor'                  # RFC 7049 CBOR codec
 gem 'benchmark'  # Removed from stdlib in Ruby 4.0
 gem 'base64'  # Required for Ruby 3.4+
-gem 'lutaml', '~> 0.12.0', '>= 0.12.74'  # 0.12.74: runtime matrix docs + SOTA fixes (#2083: diagnostics File.read, native KV benchmark); 0.12.72: profile.json UTF-8 read regardless of locale (#2066); 0.12.70: native KV emission allocation parity (#2063); 0.12.69: KV emission frame pooling (#2060)
+gem 'lutaml', '~> 0.12.0', '>= 0.12.74'  # 0.12.74: runtime matrix docs + hot-path fixes (#2083: diagnostics File.read, native KV benchmark); 0.12.72: profile.json UTF-8 read regardless of locale (#2066); 0.12.70: native KV emission allocation parity (#2063); 0.12.69: KV emission frame pooling (#2060)
 gem 'moxml', '0.6.97'       # lutaml unified XML API; prices the abstraction layer over its default leptris backend (pinned like the tris pins); 0.6.97: Moxml.capabilities runtime capability report (#971), migration guides/evidence dashboard/governance docs; 0.6.96: lazy autoloads + fast-admit strict XML documents (#959); 0.6.95: teptris optional on JRuby (#957); 0.6.94: embedded diagnostics profile (#955); 0.6.93: HTML mint wrapper classes (#950); 0.6.92: leptris 1.10.31 C hot children contract (#947)
 gem 'octokit'
 gem 'rake'
