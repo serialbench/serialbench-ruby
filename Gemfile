@@ -14,7 +14,7 @@ end
 
 gem 'leptris', '1.10.41.0'  # 1.10.41: engine 1.10.41 (AVX2 structural-index fast paths #2611/#2753; 1.10.40 restores the PGO/build-manifest/attestation publish set, XQuery 4.0 destructuring let bindings #2612/#2745, amalgamated single-TU build #2747; 1.10.39: QT4 slices 25-28 #2612/#2730/#2734/#2739/#2741)
 gem 'yeptris', '0.6.129.0'  # 0.6.129 line (lockstep with C v0.6.129): engine v0.6.129 (single-pass JSON generation face, allocation-free gate, SIMD kernels; CBOR fused-pair fixes); ruby 0.6.129.0: canonical CBOR map order + JSON dump/load hot paths (#557), GC-law annotation/Ruby 4.1 Ractor GC pause window/big-endian SWAR lanes (#558)
-gem 'teptris', '0.3.44.0'   # 0.3.44 (engine 0.3.44): small-doc perf — arena first block sized for small docs (#285), writer keeps first 8 frames inline (#286); ruby 0.3.44.0: bulk-insert hash pairs and stack-copy small inputs (#263); 0.3.43: teptris_parse_diagnostics cursor cache (#271)
+gem 'teptris', '0.3.45.0'   # 0.3.45 (engine 0.3.45): streaming writer RAW-NUMBER numeric passthrough + teptris_writer_drain incremental sinks (teptris-rs#127); 0.3.44: small-doc perf — arena first block sized for small docs (#285), writer keeps first 8 frames inline (#286); ruby 0.3.44.0: bulk-insert hash pairs and stack-copy small inputs (#263)
 gem 'cbor'                  # RFC 7049 CBOR codec
 gem 'benchmark'  # Removed from stdlib in Ruby 4.0
 gem 'base64'  # Required for Ruby 3.4+
